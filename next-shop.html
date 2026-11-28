@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Next Shop — প্রিমিয়াম ডিজিটাল শপ</title>
+<title>Nexo Shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -240,9 +240,9 @@ footer a{text-decoration:underline}
   <section id="payment">
     <div class="sec-head"><div><h2>পেমেন্ট মেথড</h2><p>সব পেমেন্টে একটাই Bangla QR — স্ক্যান করলেই bKash / Nagad / Rocket সিলেক্ট করা যাবে</p></div></div>
     <div class="pay-grid">
-      <div class="pay-card bkash"><b>bKash</b>Personal • Send Money<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
-      <div class="pay-card nagad"><b>Nagad</b>Personal • Send Money<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
-      <div class="pay-card rocket"><b>Rocket</b>DBBL • Send Money<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
+      <div class="pay-card bkash"><b>bKash</b>Payment<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
+      <div class="pay-card nagad"><b>Nagad</b>Payment<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
+      <div class="pay-card rocket"><b>Rocket</b>Payment<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
     </div>
     <p style="color:var(--muted);font-size:14px;margin-top:10px">⚠️ পেমেন্ট করার পর অবশ্যই Transaction ID সংরক্ষণ করুন — অর্ডার ফর্মে এটি লাগবে। ভুল নম্বরে পেমেন্ট করলে Next Shop দায়ী নয়।</p>
   </section>
@@ -292,7 +292,7 @@ footer a{text-decoration:underline}
     </div>
     <div class="qr-box">
       <div><img id="qrImage" alt="Bangla QR code" style="display:none;width:150px;height:150px;object-fit:contain;background:#fff;border-radius:12px;padding:6px"><div class="qr" id="qrGrid" aria-label="Bangla QR code placeholder"></div></div>
-      <div style="text-align:left"><b id="payTitle">bKash-এ Send Money করুন</b><p style="margin:6px 0;color:var(--muted)" id="payNumber">নম্বর: 01XXXXXXXXX (Personal)<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।</p><b>পাঠাতে হবে: <span id="payAmount">৳0</span></b><p style="font-size:13px;color:var(--muted);margin:6px 0 0">পেমেন্ট শেষে নিচে Transaction ID দিন।</p></div>
+      <div style="text-align:left"><b id="payTitle">bKash-এ Send Money করুন</b><p style="margin:6px 0;color:var(--muted)" id="payNumber">নম্বর: 01XXXXXXXXX<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।</p><b>পাঠাতে হবে: <span id="payAmount">৳0</span></b><p style="font-size:13px;color:var(--muted);margin:6px 0 0">পেমেন্ট শেষে নিচে Transaction ID দিন।</p></div>
     </div>
 
     <h3>📝 আপনার তথ্য</h3>
@@ -321,7 +321,7 @@ footer a{text-decoration:underline}
    Logo, Sheet, Webhook, QR — sob ekhanei control hobe.
    ============================================================ */
 var CONFIG = {
-  SHOP_NAME: "Next Shop", // "Nexo Shop" korte chaile ekhane likhun
+  SHOP_NAME: "Nexo Shop", // "Nexo Shop" korte chaile ekhane likhun
   LOGO_URL: "", // Logo image link, jemon: "https://i.imgur.com/xxxx.png" — khali rakhle text logo dekhabe
   SHEET_URL: "", // Google Sheet link, jemon: "https://docs.google.com/spreadsheets/d/XXXX/edit" — khali rakhle demo product dekhabe. Sheet Share: Anyone with link korte hobe.
   DISCORD_WEBHOOK_URL: "", // Discord webhook link, jemon: "https://discord.com/api/webhooks/..."
@@ -329,7 +329,7 @@ var CONFIG = {
   BKASH_NUMBER: "01XXXXXXXXX",
   NAGAD_NUMBER: "01XXXXXXXXX",
   ROCKET_NUMBER: "01XXXXXXXXX",
-  ANNOUNCEMENTS: ["🎉 ঈদ স্পেশাল অফার — সব প্রোডাক্টে 58% পর্যন্ত ছাড়!","⚡ মাত্র 5 মিনিটে ইনস্ট্যান্ট ডেলিভারি","💳 bKash / Nagad / Rocket — Bangla QR-এ পেমেন্ট","🔥 Mega Combo মাত্র ৳999 — স্টক সীমিত!"]
+  ANNOUNCEMENTS: ["🎉সব প্রোডাক্টে 58% পর্যন্ত ছাড়!","⚡ মাত্র 5 মিনিটে ইনস্ট্যান্ট ডেলিভারি","💳 bKash / Nagad / Rocket — Bangla QR-এ পেমেন্ট","🔥 Mega Combo মাত্র ৳999 — স্টক সীমিত!"]
 };
 /* ============ CONFIG SES — Niche code-e hat diben na ============ */
 var PRODUCTS=[
