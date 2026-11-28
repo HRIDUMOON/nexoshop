@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Next Shop — প্রিমিয়াম ডিজিটাল শপ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --surface2:#EEF2F0; --ink:#101828; --muted:#667085; --line:#E4E7EC;
+  --brand:#0B6B4F; --brand2:#0A4F3A; --accent:#FF6B1A; --yellow:#FFC531; --pink:#E2136E; --red:#E02424;
+  --radius:18px; --shadow:0 10px 30px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0C1210; --surface:#151E1A; --surface2:#1C2923; --ink:#F2F4F3; --muted:#98A8A0; --line:#26332D; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none} button,input,select,textarea{font:inherit}
+button,[role="button"],select,input:not([type=radio]){min-height:44px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* announcement */
+.announce{background:#101828;color:#fff;overflow:hidden}
+.announce-inner{display:flex;gap:28px;white-space:nowrap;animation:scroll 22s linear infinite;padding:9px 0;font-size:14px;font-weight:600}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.announce-inner{animation:none;white-space:normal;flex-wrap:wrap}}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.5px}
+.logo-mark{width:42px;height:42px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:22px}
+.logo span{color:var(--brand)}
+.logo img{height:42px;width:42px;object-fit:cover;border-radius:11px}
+.cover img.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .cover-content{position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.search{flex:1;display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.search input{flex:1;border:0;background:transparent;padding:0 16px;outline:none;color:var(--ink)}
+.search button{border:0;background:var(--brand);color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:20px;cursor:pointer;color:var(--ink)}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+nav{display:flex;gap:8px;overflow:auto;padding:0 0 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:8px 14px;border-radius:999px;background:var(--surface2);font-size:14px;font-weight:600;white-space:nowrap;border:1px solid var(--line)}
+/* hero */
+.hero{margin:18px 0;background:#0E2A22;color:#fff;border-radius:24px;padding:28px 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;overflow:hidden;position:relative}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:8px 0 10px;font-weight:700}
+.hero h1 em{color:var(--yellow);font-style:normal}
+.hero p{color:#CDE8DD;margin:0 0 18px;max-width:520px}
+.pill{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:0 20px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.btn-primary{background:var(--yellow);color:#111}
+.btn-white{background:#fff;color:#111}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px}
+.mini b{font-size:20px;display:block}.mini span{font-size:13px;color:#CDE8DD}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:20px;display:block}.stat span{font-size:13px;color:var(--muted)}
+/* section */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 14px}
+.sec-head h2{margin:0;font-size:26px;line-height:1.1}
+.sec-head p{margin:4px 0 0;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow)}
+.cover{height:150px;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;padding:16px;text-align:center}
+.cover .brandname{font-family:Inter,sans-serif;font-weight:800;font-size:26px;line-height:1;letter-spacing:-.5px}
+.cover .sub{font-size:13px;opacity:.9;margin-top:6px}
+.off{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px}
+.stock{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 9px;border-radius:999px}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
+.card h3{margin:0;font-size:17px;line-height:1.25}
+.meta{font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.stars{color:#F59E0B}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price{font-size:22px;font-weight:800}
+.old{color:var(--muted);text-decoration:line-through;font-size:15px}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card-actions button{border-radius:12px;font-weight:700;cursor:pointer;padding:0 10px}
+.add-btn{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.buy-btn{background:var(--brand);border:1px solid var(--brand);color:#fff}
+/* combo */
+.combo{background:#FFF4E5;border:1px solid #FFE0B2;border-radius:22px;padding:20px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+@media(prefers-color-scheme:dark){.combo{background:#2A2113;border-color:#4A3818}}
+.combo h3{font-size:24px;margin:6px 0}
+.combo ul{margin:10px 0;padding-left:18px}
+.combo-price{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.combo-price .big{font-size:34px;font-weight:800}
+/* steps / payment */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pay-card{border-radius:18px;padding:18px;color:#fff}
+.pay-card b{font-size:20px;display:block}
+.bkash{background:#E2136E}.nagad{background:#EE4023}.rocket{background:#8C3494}
+/* sheet table */
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface2)}
+code{background:var(--surface2);padding:2px 6px;border-radius:6px;font-size:13px}
+/* forms */
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.field{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:0 14px;min-height:48px}
+textarea.field{padding:12px 14px;min-height:80px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;margin:0}
+.seg input{margin-top:4px;width:18px;height:18px;accent-color:var(--brand)}
+.seg label:has(input:checked){border-color:var(--brand);background:#E6F4EE}
+@media(prefers-color-scheme:dark){.seg label:has(input:checked){background:#17382C}}
+.pay-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay-tab{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;font-weight:700;cursor:pointer;padding:10px}
+.pay-tab.active{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.qr-box{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--surface2);border:1px dashed var(--line);border-radius:16px;padding:16px;align-items:center;margin:14px 0}
+.qr{width:150px;height:150px;background:#fff;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.qr i{background:#111;border-radius:1px}.qr i.off{background:transparent}
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--surface);z-index:61;transform:translateX(105%);transition:.25s;overflow:auto;padding:20px;visibility:hidden;pointer-events:none}
+.drawer.open{transform:none;visibility:visible;pointer-events:auto}
+@media(max-width:640px){.head{flex-wrap:wrap}.search{order:3;flex-basis:100%;width:100%}.search input{min-width:0}}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:end center;padding:0}
+.modal.open{display:grid}
+.sheet{width:min(680px,100vw);max-height:92dvh;overflow:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:22px}
+@media(min-width:700px){.modal{place-items:center;padding:18px}.sheet{border-radius:22px}}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:800}
+.summary{background:var(--surface2);border-radius:14px;padding:14px;margin:14px 0}
+.summary div{display:flex;justify-content:space-between;padding:4px 0}
+.success{text-align:center;padding:10px 0}
+.success-icon{width:72px;height:72px;border-radius:50%;background:#DCFCE7;color:#15803D;display:grid;place-items:center;font-size:36px;margin:0 auto 12px}
+pre{white-space:pre-wrap;word-break:break-word;background:#101828;color:#D1FAE5;border-radius:14px;padding:14px;font-size:12.5px;text-align:left;overflow:auto}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+footer{margin-top:36px;background:#101828;color:#D0D5DD;padding:28px 0}
+footer a{text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120%);background:#101828;color:#fff;padding:12px 18px;border-radius:999px;z-index:90;font-weight:600;transition:.25s;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+.empty{grid-column:1/-1;text-align:center;padding:36px;background:var(--surface);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.combo{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr 1fr;gap:10px}.cover{height:118px}.cover .brandname{font-size:20px}.card-body{padding:11px}.card h3{font-size:15px}.price{font-size:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}.three,.pay-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.qr-box{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .search button{padding:0 12px}.logo{font-size:20px}.head{gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="announce"><div class="wrap"><div class="announce-inner" id="announceText"></div></div></div>
+
+<header>
+  <div class="wrap">
+    <div class="head">
+      <a class="logo" href="#" id="shopLogo"><div class="logo-mark">N</div> Next<span>Shop</span></a>
+      <div class="search"><input id="searchInput" placeholder="প্রোডাক্ট খুঁজুন — Netflix, CapCut, VPN..." aria-label="Search"><button onclick="applySearch()">খুঁজুন</button></div>
+      <button class="icon-btn" onclick="openCart()" aria-label="Cart">🛒<span class="badge" id="cartCount">0</span></button>
+    </div>
+    <nav>
+      <a href="#products">সব প্রোডাক্ট</a><a href="#combo">কম্বো প্যাক</a><a href="#how">কীভাবে অর্ডার করবেন</a><a href="#payment">পেমেন্ট</a><a href="#faq">জিজ্ঞাসা</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="pill">⚡ ইনস্ট্যান্ট ডেলিভারি • WhatsApp / Email</span>
+      <h1>প্রিমিয়াম অ্যাকাউন্ট,<br><em>সবচেয়ে কম দামে।</em></h1>
+      <p>Netflix, CapCut Pro, VPN, Canva Pro, YouTube Premium — সব ডিজিটাল প্রোডাক্ট এক জায়গায়। পেমেন্ট করুন bKash / Nagad / Rocket-এ, ডেলিভারি পান মিনিটের মধ্যে।</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#products">🛍️ প্রোডাক্ট দেখুন</a><a class="btn btn-white" href="#combo">কম্বো অফার দেখুন</a></div>
+      <p style="margin-top:14px;font-size:13px">✅ 100% অরিজিনাল &nbsp;•&nbsp; ✅ ওয়ারেন্টি সাপোর্ট &nbsp;•&nbsp; ✅ 5 মিনিটে ডেলিভারি</p>
+    </div>
+    <div class="hero-cards">
+      <div class="mini"><b>12,500+</b><span>হ্যাপি কাস্টমার</span></div>
+      <div class="mini"><b>4.9 ★</b><span>গড় রেটিং</span></div>
+      <div class="mini"><b>5 মিনিট</b><span>গড় ডেলিভারি টাইম</span></div>
+      <div class="mini"><b>24/7</b><span>WhatsApp সাপোর্ট</span></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="statProducts">8</b><span>লাইভ প্রোডাক্ট</span></div>
+    <div class="stat"><b>15,025+</b><span>মোট অর্ডার ডেলিভার্ড</span></div>
+    <div class="stat"><b>3,069</b><span>রিভিউ</span></div>
+    <div class="stat"><b>৳ 199 থেকে</b><span>শুরু প্রাইস</span></div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="sec-head"><div><h2>সব প্রোডাক্ট</h2><p>প্রাইস, স্টক, ডিসকাউন্ট, রিভিউ সব এখানে</p></div></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <!-- COMBO -->
+  <section id="combo" style="margin-top:28px">
+    <div class="combo">
+      <div>
+        <span class="pill" style="background:#111;color:#fff">🔥 সবচেয়ে জনপ্রিয় কম্বো</span>
+        <h3>Mega Combo Pack — Netflix + CapCut Pro + VPN + Canva Pro</h3>
+        <p style="margin:0;color:var(--muted)">আলাদা আলাদা কিনলে ৳1,546 — কম্বোতে পাচ্ছেন মাত্র ৳999-এ। এক অর্ডারেই ৪টি প্রিমিয়াম।</p>
+        <ul><li>Netflix Premium 4K — 1 Month (1 Profile)</li><li>CapCut Pro — 1 Month</li><li>Premium VPN — 1 Year</li><li>Canva Pro — 1 Year</li></ul>
+        <button class="btn btn-brand" onclick="buyNow(8)">এখনই কম্বোটি নিন →</button>
+      </div>
+      <div class="combo-price"><div style="color:var(--muted)">আলাদা দাম</div><div style="text-decoration:line-through;font-size:20px">৳1,546</div><div class="big">৳999</div><div style="color:var(--brand);font-weight:700">আপনি সাশ্রয় করছেন ৳547 (35% OFF)</div><div style="margin-top:10px;font-size:13px;color:var(--muted)">⏳ স্টকে আছে মাত্র 14টি কম্বো</div></div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="sec-head"><div><h2>কীভাবে অর্ডার করবেন?</h2><p>মাত্র ৩টি সহজ ধাপে</p></div></div>
+    <div class="three">
+      <div class="step"><div class="step-num">1</div><b>প্রোডাক্ট সিলেক্ট করুন</b><p style="color:var(--muted);margin:6px 0 0">পছন্দের প্রোডাক্টে “এখনই কিনুন” চাপুন। ডেলিভারি মাধ্যম বেছে নিন — WhatsApp অথবা Email।</p></div>
+      <div class="step"><div class="step-num">2</div><b>QR স্ক্যান করে পেমেন্ট করুন</b><p style="color:var(--muted);margin:6px 0 0">bKash / Nagad / Rocket-এ Bangla QR স্ক্যান করে Send Money করুন। Transaction ID-টি কপি রাখুন।</p></div>
+      <div class="step"><div class="step-num">3</div><b>Trx ID দিয়ে অর্ডার কনফার্ম করুন</b><p style="color:var(--muted);margin:6px 0 0">ফর্মে Trx ID, আপনার নম্বর ও ডেলিভারি WhatsApp/Email দিন। ৫ মিনিটে ডেলিভারি পাবেন।</p></div>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="payment">
+    <div class="sec-head"><div><h2>পেমেন্ট মেথড</h2><p>সব পেমেন্টে একটাই Bangla QR — স্ক্যান করলেই bKash / Nagad / Rocket সিলেক্ট করা যাবে</p></div></div>
+    <div class="pay-grid">
+      <div class="pay-card bkash"><b>bKash</b>Personal • Send Money<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
+      <div class="pay-card nagad"><b>Nagad</b>Personal • Send Money<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
+      <div class="pay-card rocket"><b>Rocket</b>DBBL • Send Money<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-top:10px">⚠️ পেমেন্ট করার পর অবশ্যই Transaction ID সংরক্ষণ করুন — অর্ডার ফর্মে এটি লাগবে। ভুল নম্বরে পেমেন্ট করলে Next Shop দায়ী নয়।</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <div class="sec-head"><div><h2>সাধারণ জিজ্ঞাসা</h2></div></div>
+    <details><summary>ডেলিভারি পেতে কতক্ষণ লাগবে?</summary><p>পেমেন্ট ভেরিফাই হলেই সাধারণত ৫–১৫ মিনিটের মধ্যে আপনার বেছে নেওয়া WhatsApp বা Email-এ অ্যাকাউন্ট ডিটেইলস পাঠানো হয়।</p></details>
+    <details><summary>পেমেন্ট কি নিরাপদ?</summary><p>আপনি সরাসরি আমাদের bKash/Nagad/Rocket Personal নম্বরে Send Money করবেন এবং Transaction ID দিয়ে অর্ডার করবেন — কোনো কার্ড তথ্য আমরা নিই না।</p></details>
+    <details><summary>অ্যাকাউন্টে সমস্যা হলে কী হবে?</summary><p>মেয়াদের মধ্যে সমস্যা হলে WhatsApp সাপোর্টে জানান — রিপ্লেসমেন্ট / ওয়ারেন্টি দেওয়া হয় প্রোডাক্টের শর্ত অনুযায়ী।</p></details>
+    <details><summary>কম্বো প্যাকে কি আলাদা আলাদা ডেলিভারি হবে?</summary><p>না, কম্বোর সব প্রোডাক্ট একই WhatsApp/Email-এ একসাথে পাঠানো হয়।</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><b style="color:#fff;font-size:20px" id="footerShopName">Next Shop</b><p>বাংলাদেশের বিশ্বস্ত ডিজিটাল প্রোডাক্ট শপ।</p></div><div><b style="color:#fff">সাপোর্ট</b><p>WhatsApp-এ মেসেজ করুন অর্ডার নম্বরসহ<br>সকাল ৯টা — রাত ১২টা, প্রতিদিন</p></div></div><p style="border-top:1px solid #344054;padding-top:14px;font-size:13px">© 2026 Next Shop — সব প্রোডাক্ট শুধুমাত্র ব্যক্তিগত ব্যবহারের জন্য।</p></div></footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Cart">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">🛒 আপনার কার্ট</h2><button class="icon-btn" onclick="closeAll()">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="summary" id="cartSummary"></div>
+  <button class="btn btn-brand btn-block" onclick="openCheckout()">চেকআউট করুন →</button>
+  <button class="btn btn-outline btn-block" style="margin-top:8px" onclick="closeAll()">আরও কেনাকাটা করুন</button>
+</aside>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal"><div class="sheet" id="productSheet"></div></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal"><div class="sheet">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">চেকআউট</h2><button class="icon-btn" onclick="closeAll()">✕</button></div>
+  <div id="checkoutBody">
+    <div class="summary" id="checkoutSummary"></div>
+
+    <h3>📦 ডেলিভারি কোথায় নিবেন?</h3>
+    <div class="seg">
+      <label><input type="radio" name="delivery" value="WhatsApp" checked onchange="toggleDelivery()"><span><b>WhatsApp-এ নিবো</b><br><span style="color:var(--muted);font-size:13px">অ্যাকাউন্ট ডিটেইলস WhatsApp নম্বরে পাঠানো হবে</span></span></label>
+      <label><input type="radio" name="delivery" value="Email" onchange="toggleDelivery()"><span><b>Email-এ নিবো</b><br><span style="color:var(--muted);font-size:13px">অ্যাকাউন্ট ডিটেইলস ইমেইলে পাঠানো হবে</span></span></label>
+    </div>
+
+    <h3 style="margin-top:20px">💳 পেমেন্ট মেথড সিলেক্ট করুন</h3>
+    <div class="pay-tabs">
+      <button class="pay-tab active" data-pay="bKash" onclick="setPay('bKash',this)">bKash</button>
+      <button class="pay-tab" data-pay="Nagad" onclick="setPay('Nagad',this)">Nagad</button>
+      <button class="pay-tab" data-pay="Rocket" onclick="setPay('Rocket',this)">Rocket</button>
+    </div>
+    <div class="qr-box">
+      <div><img id="qrImage" alt="Bangla QR code" style="display:none;width:150px;height:150px;object-fit:contain;background:#fff;border-radius:12px;padding:6px"><div class="qr" id="qrGrid" aria-label="Bangla QR code placeholder"></div></div>
+      <div style="text-align:left"><b id="payTitle">bKash-এ Send Money করুন</b><p style="margin:6px 0;color:var(--muted)" id="payNumber">নম্বর: 01XXXXXXXXX (Personal)<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।</p><b>পাঠাতে হবে: <span id="payAmount">৳0</span></b><p style="font-size:13px;color:var(--muted);margin:6px 0 0">পেমেন্ট শেষে নিচে Transaction ID দিন।</p></div>
+    </div>
+
+    <h3>📝 আপনার তথ্য</h3>
+    <div class="form-grid">
+      <div><label>আপনার নাম *</label><input class="field" id="fName" placeholder="যেমন: মোঃ রহিম"></div>
+      <div><label>আপনার মোবাইল নম্বর *</label><input class="field" id="fPhone" placeholder="01XXXXXXXXX"></div>
+      <div><label>যে নম্বর থেকে টাকা পাঠিয়েছেন *</label><input class="field" id="fSender" placeholder="01XXXXXXXXX"></div>
+      <div><label>Transaction ID (Trx ID) *</label><input class="field" id="fTrx" placeholder="যেমন: 9HX7XXXXXX" style="text-transform:uppercase"></div>
+      <div id="deliveryWaField"><label>ডেলিভারির WhatsApp নম্বর *</label><input class="field" id="fWa" placeholder="01XXXXXXXXX (WhatsApp সহ)"></div>
+      <div id="deliveryEmailField" style="display:none"><label>ডেলিভারির Email *</label><input class="field" id="fEmail" placeholder="you@example.com"></div>
+      <div><label>নোট (যদি থাকে)</label><input class="field" id="fNote" placeholder="অতিরিক্ত কিছু বলার থাকলে"></div>
+    </div>
+    <p id="formError" style="color:var(--red);font-weight:600;display:none"></p>
+    <button class="btn btn-brand btn-block" style="margin-top:14px;min-height:54px;font-size:17px" onclick="placeOrder()">✅ অর্ডার কনফার্ম করুন</button>
+  </div>
+  <div id="successBody" style="display:none"></div>
+</div></div>
+
+<div class="toast" id="toast">কার্টে যোগ হয়েছে ✓</div>
+
+<script>
+/* ============================================================
+   ★ SHUDHU CODE-E BOSABEN — EI CONFIG WEBSITE-E DEKHABE NA ★
+   Nicher khali "" er vitore link / number bosan. Website-er
+   kono jaigai Sheet link, Webhook link ba QR link dekhabe na.
+   Logo, Sheet, Webhook, QR — sob ekhanei control hobe.
+   ============================================================ */
+var CONFIG = {
+  SHOP_NAME: "Next Shop", // "Nexo Shop" korte chaile ekhane likhun
+  LOGO_URL: "", // Logo image link, jemon: "https://i.imgur.com/xxxx.png" — khali rakhle text logo dekhabe
+  SHEET_URL: "", // Google Sheet link, jemon: "https://docs.google.com/spreadsheets/d/XXXX/edit" — khali rakhle demo product dekhabe. Sheet Share: Anyone with link korte hobe.
+  DISCORD_WEBHOOK_URL: "", // Discord webhook link, jemon: "https://discord.com/api/webhooks/..."
+  QR_IMAGE_URL: "", // Bangla QR image link, jemon: "https://i.imgur.com/xxxx.png" — khali rakhle placeholder QR dekhabe
+  BKASH_NUMBER: "01XXXXXXXXX",
+  NAGAD_NUMBER: "01XXXXXXXXX",
+  ROCKET_NUMBER: "01XXXXXXXXX",
+  ANNOUNCEMENTS: ["🎉 ঈদ স্পেশাল অফার — সব প্রোডাক্টে 58% পর্যন্ত ছাড়!","⚡ মাত্র 5 মিনিটে ইনস্ট্যান্ট ডেলিভারি","💳 bKash / Nagad / Rocket — Bangla QR-এ পেমেন্ট","🔥 Mega Combo মাত্র ৳999 — স্টক সীমিত!"]
+};
+/* ============ CONFIG SES — Niche code-e hat diben na ============ */
+var PRODUCTS=[
+ {id:1,name:"CapCut Pro — 1 Month",brand:"CapCut",sub:"PRO • Android / PC",price:349,old:599,stock:42,rating:4.9,reviews:486,sold:2310,cat:"Video Editing",color:"#111827",desc:"CapCut Pro-এর সব প্রিমিয়াম ফিচার — 4K Export, Auto Caption, Premium Effects, No Watermark. Android ও PC দুটোতেই চলবে। নিজের Email-এ অ্যাক্টিভেশন।"},
+ {id:2,name:"Netflix Premium 4K — 1 Month",brand:"NETFLIX",sub:"4K UHD • 1 Profile",price:299,old:550,stock:28,rating:4.8,reviews:612,sold:3120,cat:"Streaming",color:"#B20710",desc:"Netflix Premium 4K UHD — 1টি প্রোফাইল, PIN লকসহ। TV, Mobile, PC সব ডিভাইসে চলবে। সম্পূর্ণ ওয়ারেন্টিসহ ডেলিভারি।"},
+ {id:3,name:"Premium VPN — 1 Year",brand:"VPN",sub:"Premium • 1 Year • 5 Devices",price:499,old:1200,stock:65,rating:4.9,reviews:298,sold:1450,cat:"VPN",color:"#0B6B4F",desc:"প্রিমিয়াম VPN — 90+ দেশের সার্ভার, Unlimited Speed, Netflix Unlock, একসাথে 5টি ডিভাইস। 1 বছরের ফুল মেয়াদ।"},
+ {id:4,name:"YouTube Premium — 1 Month",brand:"YouTube",sub:"Premium • Ad-Free",price:199,old:399,stock:80,rating:4.7,reviews:204,sold:980,cat:"Streaming",color:"#FF0000",desc:"YouTube Premium — কোনো Ads নেই, Background Play, YouTube Music Premium ফ্রি। আপনার নিজের Gmail-এ ইনভাইট পাঠানো হবে।"},
+ {id:5,name:"Canva Pro — 1 Year",brand:"Canva",sub:"PRO • 1 Year",price:399,old:899,stock:37,rating:4.9,reviews:351,sold:1675,cat:"Design",color:"#00C4CC",desc:"Canva Pro — সব Premium Template, Background Remover, Brand Kit। আপনার নিজের Email-এ Team Invite দিয়ে অ্যাক্টিভ করা হবে।"},
+ {id:6,name:"Spotify Premium — 1 Month",brand:"Spotify",sub:"Premium • Individual",price:249,old:449,stock:54,rating:4.8,reviews:167,sold:860,cat:"Streaming",color:"#1DB954",desc:"Spotify Premium — Ad-free Music, Offline Download, High Quality Audio। নিজের অ্যাকাউন্টে আপগ্রেড করা হবে।"},
+ {id:7,name:"ChatGPT Plus — 1 Month",brand:"ChatGPT",sub:"Plus • GPT-5 Access",price:899,old:2100,stock:19,rating:4.9,reviews:428,sold:1890,cat:"AI Tools",color:"#10A37F",desc:"ChatGPT Plus — সবচেয়ে লেটেস্ট মডেল, Image Generation, File Analysis, দ্রুত রেসপন্স। শেয়ার্ড / পার্সোনাল অপশন ডেলিভারির সময় জানানো হবে।"},
+ {id:8,name:"Mega Combo Pack — 4 in 1",brand:"COMBO",sub:"Netflix + CapCut + VPN + Canva",price:999,old:1546,stock:14,rating:5.0,reviews:523,sold:2740,cat:"Combo",color:"#7C2D12",desc:"সবচেয়ে সাশ্রয়ী কম্বো — Netflix 4K (1M) + CapCut Pro (1M) + Premium VPN (1Y) + Canva Pro (1Y)। আলাদা কিনলে ৳1,546, কম্বোতে ৳547 সাশ্রয়!"}
+];
+var CATS=["All","Streaming","Video Editing","VPN","Design","AI Tools","Combo"];
+var cart=[], activeCat="All", query="", payMethod="bKash";
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function payNumber(){return payMethod==="bKash"?CONFIG.BKASH_NUMBER:payMethod==="Nagad"?CONFIG.NAGAD_NUMBER:CONFIG.ROCKET_NUMBER}
+function applyShopIdentity(){
+  document.title=CONFIG.SHOP_NAME+" — প্রিমিয়াম ডিজিটাল শপ";
+  var logo=document.getElementById('shopLogo');
+  if(CONFIG.LOGO_URL){logo.innerHTML='<img src="'+esc(CONFIG.LOGO_URL)+'" alt="'+esc(CONFIG.SHOP_NAME)+'"> <span>'+esc(CONFIG.SHOP_NAME)+'</span>';var fav=document.querySelector('link[rel="icon"]');if(fav)fav.href=CONFIG.LOGO_URL;}
+  else{var parts=CONFIG.SHOP_NAME.split(" ");var first=parts.shift()||CONFIG.SHOP_NAME;logo.innerHTML='<div class="logo-mark">'+esc(first.charAt(0))+'</div> '+esc(first)+(parts.length?'<span>'+esc(parts.join(" "))+'</span>':'');}
+  var f=document.getElementById('footerShopName');if(f)f.textContent=CONFIG.SHOP_NAME;
+  var copy=document.querySelector('footer p:last-child');if(copy)copy.textContent="© 2026 "+CONFIG.SHOP_NAME+" — সব প্রোডাক্ট শুধুমাত্র ব্যক্তিগত ব্যবহারের জন্য।";
+}
+function applyPaymentInfo(){
+  var el=document.getElementById('payNumber');if(el)el.innerHTML="নম্বর: "+esc(payNumber())+" (Personal)<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।";
+}
+function sheetCsvUrl(url){
+  if(!url)return "";
+  if(url.indexOf("export?format=csv")>-1||url.slice(-4)===".csv")return url;
+  var m=url.match(/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if(m)return "https://docs.google.com/spreadsheets/d/"+m[1]+"/export?format=csv";
+  return url;
+}
+function parseCSV(text){
+  var rows=[],row=[],cur="",q=false;
+  for(var i=0;i<text.length;i++){var c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;
+    else if(c===","){row.push(cur);cur=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cur);cur="";if(row.length>1||row[0]!=="")rows.push(row);row=[]}
+    else cur+=c;
+  }
+  if(cur!==""||row.length){row.push(cur);rows.push(row)}
+  return rows;
+}
+function num(v,fb){var n=parseFloat(v);return isNaN(n)?fb:n}
+function loadProductsFromSheet(){
+  var url=sheetCsvUrl(CONFIG.SHEET_URL);
+  if(!url)return;
+  fetch(url).then(function(r){if(!r.ok)throw new Error("sheet");return r.text()}).then(function(text){
+    var rows=parseCSV(text);if(rows.length<2)return;
+    var head=rows[0].map(function(h){return h.trim().toLowerCase()});
+    function col(r,name){var i=head.indexOf(name);return i>-1?r[i]:""}
+    var list=rows.slice(1).filter(function(r){return r.join("").trim()!==""}).map(function(r,i){
+      var price=num(col(r,"price"),0),old=num(col(r,"old_price"),price);
+      var cat=col(r,"category")||"Streaming";
+      return {id:num(col(r,"id"),i+1),name:col(r,"name")||("Product "+(i+1)),image_url:col(r,"image_url")||"",brand:(col(r,"name")||"").split(" ")[0]||"Next",sub:cat,price:price,old:old||price,stock:num(col(r,"stock"),0),rating:num(col(r,"rating"),4.9),reviews:num(col(r,"reviews"),0),sold:num(col(r,"sold"),0),cat:cat,color:"#111827",desc:col(r,"description")||""};
+    });
+    if(!list.length)return;
+    PRODUCTS=list;
+    var cats=["All"];list.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});CATS=cats;
+    var sp=document.getElementById('statProducts');if(sp)sp.textContent=PRODUCTS.length;
+    renderFilters();renderProducts();updateCart();
+  }).catch(function(){/* Sheet khola na gele demo data-i thakbe, link kothao dekhabe na */});
+}
+
+var announce=CONFIG.ANNOUNCEMENTS;
+document.getElementById('announceText').innerHTML=(announce.concat(announce)).map(function(t){return '<span>'+t+'</span>'}).join('');
+applyShopIdentity();applyPaymentInfo();
+
+function fmt(n){return '৳'+n.toLocaleString('en-IN')}
+function discount(p){return Math.round((1-p.price/p.old)*100)}
+
+function renderFilters(){
+ document.getElementById('filters').innerHTML=CATS.map(function(c){return '<button class="chip '+(c===activeCat?'active':'')+'" onclick="setCat(\''+c+'\')">'+(c==='All'?'সবগুলো':c)+'</button>'}).join('');
+}
+function setCat(c){activeCat=c;renderFilters();renderProducts()}
+function applySearch(){query=document.getElementById('searchInput').value.trim().toLowerCase();renderProducts();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
+document.getElementById('searchInput').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();renderProducts()});
+
+function renderProducts(){
+ var list=PRODUCTS.filter(function(p){return (activeCat==='All'||p.cat===activeCat)&&(p.name.toLowerCase().includes(query)||p.cat.toLowerCase().includes(query))});
+ var g=document.getElementById('productGrid');
+ if(!list.length){g.innerHTML='<div class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</div>';return}
+ g.innerHTML=list.map(function(p){
+  var coverImg=p.image_url?'<img class="cover-img" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" onerror="this.remove()">':'';
+  return '<article class="card"><div class="cover" style="background:'+p.color+'">'+coverImg+'<span class="off">-'+discount(p)+'% OFF</span><span class="stock">স্টক: '+p.stock+'টি</span><div class="cover-content"><div class="brandname">'+p.brand+'</div><div class="sub">'+p.sub+'</div></div></div>'
+  +'<div class="card-body"><span class="cat">'+p.cat+'</span><h3>'+p.name+'</h3>'
+  +'<div class="meta"><span class="stars">★★★★★</span><span>'+p.rating+' ('+p.reviews+' রিভিউ)</span><span>• '+p.sold.toLocaleString()+' জন কিনেছেন</span></div>'
+  +'<div class="price-row"><span class="price">'+fmt(p.price)+'</span><span class="old">'+fmt(p.old)+'</span></div>'
+  +'<div class="card-actions"><button class="add-btn" onclick="addToCart('+p.id+')">🛒 কার্টে নিন</button><button class="buy-btn" onclick="buyNow('+p.id+')">এখনই কিনুন</button></div>'
+  +'<button class="btn btn-outline" style="min-height:38px" onclick="openProduct('+p.id+')">বিস্তারিত দেখুন</button></div></article>'
+ }).join('');
+ var _sp=document.getElementById('sheetPreview');if(_sp)_sp.innerHTML=PRODUCTS.map(function(p){return '<tr><td>'+p.id+'</td><td>'+esc(p.name)+'</td><td style="color:var(--muted)">'+(p.image_url?esc(p.image_url.slice(0,40))+'…':'(ছবির লিংক)')+'</td><td>'+p.price+'</td><td>'+p.old+'</td><td>'+p.stock+'</td><td>'+p.rating+'</td><td>'+p.reviews+'</td><td>'+p.sold+'</td><td>'+esc(p.cat)+'</td><td style="max-width:220px">'+esc(p.desc.slice(0,60))+'…</td></tr>'}).join('');
+}
+function openProduct(id){
+ var p=PRODUCTS.find(function(x){return x.id===id});
+ document.getElementById('productSheet').innerHTML='<div style="display:flex;justify-content:space-between;align-items:start"><span class="pill" style="background:var(--surface2);color:var(--ink)">'+p.cat+'</span><button class="icon-btn" onclick="closeAll()">✕</button></div>'
+ +'<div class="cover" style="background:'+p.color+';border-radius:16px;margin:14px 0;height:170px;overflow:hidden">'+(p.image_url?'<img class="cover-img" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" onerror="this.remove()">':'')+'<div class="cover-content"><div class="brandname" style="font-size:34px">'+p.brand+'</div><div class="sub">'+p.sub+'</div></div></div>'
+ +'<h2 style="margin:0">'+p.name+'</h2><div class="meta" style="margin:8px 0"><span class="stars">★★★★★</span><span>'+p.rating+' • '+p.reviews+'টি রিভিউ • '+p.sold.toLocaleString()+' জন কিনেছেন • স্টকে '+p.stock+'টি</span></div>'
+ +'<p style="color:var(--muted)">'+p.desc+'</p>'
+ +'<div class="price-row"><span class="price" style="font-size:30px">'+fmt(p.price)+'</span><span class="old">'+fmt(p.old)+'</span><span class="off" style="position:static">-'+discount(p)+'%</span></div>'
+ +'<div class="card-actions" style="margin-top:14px"><button class="add-btn" onclick="addToCart('+p.id+')">🛒 কার্টে নিন</button><button class="buy-btn" onclick="buyNow('+p.id+')">এখনই কিনুন →</button></div>';
+ document.getElementById('productModal').classList.add('open');document.getElementById('overlay').classList.add('open');
+}
+function addToCart(id){var it=cart.find(function(x){return x.id===id});if(it)it.qty++;else cart.push({id:id,qty:1});updateCart();toast('কার্টে যোগ হয়েছে ✓')}
+function buyNow(id){cart=[{id:id,qty:1}];updateCart();openCheckout()}
+function cartTotal(){return cart.reduce(function(s,it){var p=PRODUCTS.find(function(x){return x.id===it.id});return s+p.price*it.qty},0)}
+function cartOldTotal(){return cart.reduce(function(s,it){var p=PRODUCTS.find(function(x){return x.id===it.id});return s+p.old*it.qty},0)}
+function cartCountTotal(){return cart.reduce(function(s,it){return s+it.qty},0)}
+function updateCart(){
+ document.getElementById('cartCount').textContent=cartCountTotal();
+ var box=document.getElementById('cartItems');
+ if(!cart.length){box.innerHTML='<p style="color:var(--muted);padding:20px 0;text-align:center">কার্ট খালি। প্রোডাক্ট যোগ করুন।</p>'}
+ else box.innerHTML=cart.map(function(it){var p=PRODUCTS.find(function(x){return x.id===it.id});return '<div class="cart-item"><div><b>'+p.name+'</b><div style="color:var(--muted);font-size:13px">'+fmt(p.price)+' × '+it.qty+'</div><div class="qty" style="margin-top:6px"><button onclick="changeQty('+p.id+',-1)">−</button><span>'+it.qty+'</span><button onclick="changeQty('+p.id+',1)">+</button></div></div><b>'+fmt(p.price*it.qty)+'</b></div>'}).join('');
+ document.getElementById('cartSummary').innerHTML='<div><span>মোট আইটেম</span><b>'+cartCountTotal()+'টি</b></div><div><span>রেগুলার প্রাইস</span><span style="text-decoration:line-through">'+fmt(cartOldTotal())+'</span></div><div><span>ডিসকাউন্ট</span><b style="color:var(--brand)">− '+fmt(cartOldTotal()-cartTotal())+'</b></div><div style="font-size:18px"><span>সর্বমোট</span><b>'+fmt(cartTotal())+'</b></div>';
+}
+function changeQty(id,d){var it=cart.find(function(x){return x.id===id});it.qty+=d;if(it.qty<=0)cart=cart.filter(function(x){return x.id!==id});updateCart()}
+function openCart(){updateCart();document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('open')}
+function closeAll(){document.querySelectorAll('.drawer,.modal').forEach(function(e){e.classList.remove('open')});document.getElementById('overlay').classList.remove('open')}
+
+function openCheckout(){
+ if(!cart.length){toast('আগে কার্টে প্রোডাক্ট যোগ করুন');return}
+ closeAll();
+ document.getElementById('checkoutBody').style.display='block';document.getElementById('successBody').style.display='none';
+ document.getElementById('checkoutSummary').innerHTML=cart.map(function(it){var p=PRODUCTS.find(function(x){return x.id===it.id});return '<div><span>'+p.name+' × '+it.qty+'</span><b>'+fmt(p.price*it.qty)+'</b></div>'}).join('')+'<div style="font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>সর্বমোট পেমেন্ট</span><b>'+fmt(cartTotal())+'</b></div>';
+ document.getElementById('payAmount').textContent=fmt(cartTotal());
+ document.getElementById('checkoutModal').classList.add('open');document.getElementById('overlay').classList.add('open');
+ buildQR();
+}
+function toggleDelivery(){
+ var v=document.querySelector('input[name=delivery]:checked').value;
+ document.getElementById('deliveryWaField').style.display=v==='WhatsApp'?'block':'none';
+ document.getElementById('deliveryEmailField').style.display=v==='Email'?'block':'none';
+}
+function setPay(m,el){payMethod=m;document.querySelectorAll('.pay-tab').forEach(function(b){b.classList.remove('active')});el.classList.add('active');document.getElementById('payTitle').textContent=m+'-এ Send Money করুন';buildQR()}
+function buildQR(){
+ applyPaymentInfo();
+ var img=document.getElementById('qrImage'),grid=document.getElementById('qrGrid');
+ if(CONFIG.QR_IMAGE_URL){img.src=CONFIG.QR_IMAGE_URL;img.style.display='block';grid.style.display='none';return}
+ img.style.display='none';grid.style.display='grid';
+ // Decorative Bangla-QR style pattern (placeholder — CONFIG.QR_IMAGE_URL bosale asol QR dekhabe)
+ var seed=payMethod.length*7+cartTotal();var html='';
+ for(var i=0;i<144;i++){var on=((i*seed+i*i)%5<2)||i<15||(i%12<3&&i<36);html+='<i class="'+(on?'':'off')+'"></i>'}
+ grid.innerHTML=html;
+}
+/* Sheet/Webhook/QR — shob CONFIG-e bosate hobe, website-er form-e na. */
+function placeOrder(){
+ var name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),sender=document.getElementById('fSender').value.trim(),trx=document.getElementById('fTrx').value.trim();
+ var delivery=document.querySelector('input[name=delivery]:checked').value;
+ var wa=document.getElementById('fWa').value.trim(),email=document.getElementById('fEmail').value.trim();
+ var err=document.getElementById('formError');
+ function fail(msg){err.textContent=msg;err.style.display='block';err.scrollIntoView({behavior:'smooth',block:'center'})}
+ if(!name||!phone||!sender||!trx)return fail('⚠️ নাম, মোবাইল, প্রেরকের নম্বর ও Transaction ID — সবগুলো পূরণ করুন।');
+ if(delivery==='WhatsApp'&&!wa)return fail('⚠️ ডেলিভারির WhatsApp নম্বর দিন।');
+ if(delivery==='Email'&&(!email||!email.includes('@')))return fail('⚠️ সঠিক Email ঠিকানা দিন।');
+ err.style.display='none';
+ var orderId='NS-'+Date.now().toString().slice(-6);
+ var items=cart.map(function(it){var p=PRODUCTS.find(function(x){return x.id===it.id});return p.name+' × '+it.qty+' — '+fmt(p.price*it.qty)}).join('\n');
+ var payload={content:"🛒 **New Order — "+CONFIG.SHOP_NAME+"**",embeds:[{title:"Order "+orderId,color:3066993,fields:[
+   {name:"প্রোডাক্ট",value:items},{name:"মোট আইটেম",value:String(cartCountTotal()),inline:true},{name:"সর্বমোট",value:fmt(cartTotal()),inline:true},
+   {name:"পেমেন্ট",value:payMethod+" • Trx: "+trx.toUpperCase(),inline:true},{name:"কাস্টমার",value:name+" • "+phone},
+   {name:"ডেলিভারি",value:delivery+": "+(delivery==='WhatsApp'?wa:email)}]}]};
+ // Webhook link shudhu CONFIG-e thake, website-e dekhai na. Order ele Discord-e pathanor chesta kore.
+ if(CONFIG.DISCORD_WEBHOOK_URL){try{fetch(CONFIG.DISCORD_WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){})}catch(e){}}
+ document.getElementById('checkoutBody').style.display='none';
+ var sb=document.getElementById('successBody');sb.style.display='block';
+ sb.innerHTML='<div class="success"><div class="success-icon">✓</div><h2 style="margin:0">অর্ডার সফল হয়েছে!</h2><p style="color:var(--muted)">অর্ডার নম্বর: <b style="color:var(--ink)">'+orderId+'</b><br>পেমেন্ট ভেরিফাই করে <b>'+delivery+'</b>-এ ডেলিভারি পাঠানো হবে:<br><b style="color:var(--ink)">'+(delivery==='WhatsApp'?wa:email)+'</b></p>'
+ +'<div class="summary" style="text-align:left"><div><span>প্রোডাক্ট</span></div><div><span style="white-space:pre-line">'+items+'</span></div><div><span>সর্বমোট</span><b>'+fmt(cartTotal())+'</b></div><div><span>পেমেন্ট</span><b>'+payMethod+' • '+trx.toUpperCase()+'</b></div></div>'
+ +'<button class="btn btn-brand btn-block" onclick="closeAll();cart=[];updateCart()">আরও কেনাকাটা করুন</button></div>';
+}
+function downloadTemplate(){
+ var csv='id,name,image_url,price,old_price,stock,rating,reviews,sold,category,description\n'+PRODUCTS.map(function(p){return [p.id,'"'+p.name+'"','"'+(p.image_url||'')+'"',p.price,p.old,p.stock,p.rating,p.reviews,p.sold,p.cat,'"'+p.desc+'"'].join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='next-shop-products-template.csv';a.click();
+}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+renderFilters();renderProducts();updateCart();buildQR();loadProductsFromSheet();
+</script>
+</body>
+</html>
