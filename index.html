@@ -130,6 +130,21 @@ textarea.field{padding:12px 14px;min-height:80px}
 .qr-box{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--surface2);border:1px dashed var(--line);border-radius:16px;padding:16px;align-items:center;margin:14px 0}
 .qr{width:150px;height:150px;background:#fff;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
 .qr i{background:#111;border-radius:1px}.qr i.off{background:transparent}
+
+/* QR-only payment: boro QR, kono number na */
+.qr-box{grid-template-columns:1fr;justify-items:center;text-align:center}
+.qr-img{width:min(320px,86vw);height:auto;object-fit:contain;background:#fff;border-radius:16px;padding:10px}
+.qr{width:min(280px,80vw);height:auto;aspect-ratio:1}
+.pay-grid{grid-template-columns:repeat(2,1fr)}
+/* WhatsApp support floating button + popup */
+.wa-float{position:fixed;right:16px;bottom:20px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25D366;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:0}
+.wa-popup{position:fixed;right:16px;bottom:88px;z-index:56;width:min(320px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:none}
+.wa-popup.open{display:block}
+.wa-popup-head{display:flex;gap:10px;align-items:center}
+.wa-popup-head img{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:none}
+.order-id-box{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--surface2);border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.order-id-box b{font-size:19px;letter-spacing:.5px}
+
 /* drawer / modal */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:none}
 .overlay.open{display:block}
@@ -186,7 +201,7 @@ footer a{text-decoration:underline}
     <div>
       <span class="pill">⚡ ইনস্ট্যান্ট ডেলিভারি • WhatsApp / Email</span>
       <h1>প্রিমিয়াম অ্যাকাউন্ট,<br><em>সবচেয়ে কম দামে।</em></h1>
-      <p>Netflix, CapCut Pro, VPN, Canva Pro, YouTube Premium — সব ডিজিটাল প্রোডাক্ট এক জায়গায়। পেমেন্ট করুন bKash / Nagad / Rocket-এ, ডেলিভারি পান মিনিটের মধ্যে।</p>
+      <p>Netflix, CapCut Pro, VPN, Canva Pro, YouTube Premium — সব ডিজিটাল প্রোডাক্ট এক জায়গায়। Bangla QR স্ক্যান করে bKash / Nagad / Rocket / Upay-এ পেমেন্ট করুন, ডেলিভারি পান মিনিটের মধ্যে।</p>
       <div class="cta-row"><a class="btn btn-primary" href="#products">🛍️ প্রোডাক্ট দেখুন</a><a class="btn btn-white" href="#combo">কম্বো অফার দেখুন</a></div>
       <p style="margin-top:14px;font-size:13px">✅ 100% অরিজিনাল &nbsp;•&nbsp; ✅ ওয়ারেন্টি সাপোর্ট &nbsp;•&nbsp; ✅ 5 মিনিটে ডেলিভারি</p>
     </div>
@@ -231,33 +246,34 @@ footer a{text-decoration:underline}
     <div class="sec-head"><div><h2>কীভাবে অর্ডার করবেন?</h2><p>মাত্র ৩টি সহজ ধাপে</p></div></div>
     <div class="three">
       <div class="step"><div class="step-num">1</div><b>প্রোডাক্ট সিলেক্ট করুন</b><p style="color:var(--muted);margin:6px 0 0">পছন্দের প্রোডাক্টে “এখনই কিনুন” চাপুন। ডেলিভারি মাধ্যম বেছে নিন — WhatsApp অথবা Email।</p></div>
-      <div class="step"><div class="step-num">2</div><b>QR স্ক্যান করে পেমেন্ট করুন</b><p style="color:var(--muted);margin:6px 0 0">bKash / Nagad / Rocket-এ Bangla QR স্ক্যান করে Send Money করুন। Transaction ID-টি কপি রাখুন।</p></div>
+      <div class="step"><div class="step-num">2</div><b>QR স্ক্যান করে পেমেন্ট করুন</b><p style="color:var(--muted);margin:6px 0 0">bKash / Nagad / Rocket / Upay-এ Bangla QR স্ক্যান করে Send Money করুন। Transaction ID-টি কপি রাখুন।</p></div>
       <div class="step"><div class="step-num">3</div><b>Trx ID দিয়ে অর্ডার কনফার্ম করুন</b><p style="color:var(--muted);margin:6px 0 0">ফর্মে Trx ID, আপনার নম্বর ও ডেলিভারি WhatsApp/Email দিন। ৫ মিনিটে ডেলিভারি পাবেন।</p></div>
     </div>
   </section>
 
   <!-- PAYMENT -->
   <section id="payment">
-    <div class="sec-head"><div><h2>পেমেন্ট মেথড</h2><p>সব পেমেন্টে একটাই Bangla QR — স্ক্যান করলেই bKash / Nagad / Rocket সিলেক্ট করা যাবে</p></div></div>
+    <div class="sec-head"><div><h2>পেমেন্ট মেথড</h2><p>সব পেমেন্টে একটাই Bangla QR — স্ক্যান করলেই bKash / Nagad / Rocket / Upay সিলেক্ট করা যাবে</p></div></div>
     <div class="pay-grid">
-      <div class="pay-card bkash"><b>bKash</b>Payment<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
-      <div class="pay-card nagad"><b>Nagad</b>Payment<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
-      <div class="pay-card rocket"><b>Rocket</b>Payment<br><span style="opacity:.9">নম্বরটি চেকআউটে দেখানো হবে</span></div>
+      <div class="pay-card bkash"><b>bKash</b>Payment<br><span style="opacity:.9">একটাই Bangla QR-এ স্ক্যান করুন</span></div>
+      <div class="pay-card nagad"><b>Nagad</b>Payment<br><span style="opacity:.9">একটাই Bangla QR-এ স্ক্যান করুন</span></div>
+      <div class="pay-card rocket"><b>Rocket</b>Payment<br><span style="opacity:.9">একটাই Bangla QR-এ স্ক্যান করুন</span></div>
+      <div class="pay-card" style="background:#F58220"><b>Upay</b>Payment<br><span style="opacity:.9">একটাই Bangla QR-এ স্ক্যান করুন</span></div>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin-top:10px">⚠️ পেমেন্ট করার পর অবশ্যই Transaction ID সংরক্ষণ করুন — অর্ডার ফর্মে এটি লাগবে। ভুল নম্বরে পেমেন্ট করলে Next Shop দায়ী নয়।</p>
+    <p style="color:var(--muted);font-size:14px;margin-top:10px">⚠️ শুধু চেকআউটের Bangla QR স্ক্যান করে পেমেন্ট করুন — পেমেন্টের কোনো নম্বর দেওয়া হয় না। পেমেন্টের পর অবশ্যই Transaction ID সংরক্ষণ করুন — অর্ডার ফর্মে এটি লাগবে।</p>
   </section>
 
   <!-- FAQ -->
   <section id="faq" class="faq">
     <div class="sec-head"><div><h2>সাধারণ জিজ্ঞাসা</h2></div></div>
     <details><summary>ডেলিভারি পেতে কতক্ষণ লাগবে?</summary><p>পেমেন্ট ভেরিফাই হলেই সাধারণত ৫–১৫ মিনিটের মধ্যে আপনার বেছে নেওয়া WhatsApp বা Email-এ অ্যাকাউন্ট ডিটেইলস পাঠানো হয়।</p></details>
-    <details><summary>পেমেন্ট কি নিরাপদ?</summary><p>আপনি সরাসরি আমাদের bKash/Nagad/Rocket Personal নম্বরে Send Money করবেন এবং Transaction ID দিয়ে অর্ডার করবেন — কোনো কার্ড তথ্য আমরা নিই না।</p></details>
+    <details><summary>পেমেন্ট কি নিরাপদ?</summary><p>আপনি চেকআউটের Bangla QR স্ক্যান করে bKash / Nagad / Rocket / Upay-এ Send Money করবেন এবং Transaction ID দিয়ে অর্ডার করবেন — কোনো কার্ড তথ্য আমরা নিই না, পেমেন্টের কোনো নম্বরও দেওয়া হয় না।</p></details>
     <details><summary>অ্যাকাউন্টে সমস্যা হলে কী হবে?</summary><p>মেয়াদের মধ্যে সমস্যা হলে WhatsApp সাপোর্টে জানান — রিপ্লেসমেন্ট / ওয়ারেন্টি দেওয়া হয় প্রোডাক্টের শর্ত অনুযায়ী।</p></details>
     <details><summary>কম্বো প্যাকে কি আলাদা আলাদা ডেলিভারি হবে?</summary><p>না, কম্বোর সব প্রোডাক্ট একই WhatsApp/Email-এ একসাথে পাঠানো হয়।</p></details>
   </section>
 </main>
 
-<footer><div class="wrap"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><b style="color:#fff;font-size:20px" id="footerShopName">Next Shop</b><p>বাংলাদেশের বিশ্বস্ত ডিজিটাল প্রোডাক্ট শপ।</p></div><div><b style="color:#fff">সাপোর্ট</b><p>WhatsApp-এ মেসেজ করুন অর্ডার নম্বরসহ<br>সকাল ৯টা — রাত ১২টা, প্রতিদিন</p></div></div><p style="border-top:1px solid #344054;padding-top:14px;font-size:13px">© 2026 Next Shop — সব প্রোডাক্ট শুধুমাত্র ব্যক্তিগত ব্যবহারের জন্য।</p></div></footer>
+<footer><div class="wrap"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><b style="color:#fff;font-size:20px" id="footerShopName">Next Shop</b><p>বাংলাদেশের বিশ্বস্ত ডিজিটাল প্রোডাক্ট শপ।</p></div><div><b style="color:#fff">সাপোর্ট</b><p>WhatsApp-এ মেসেজ করুন অর্ডার নম্বরসহ<br>সকাল ৯টা — রাত ১২টা, প্রতিদিন</p><a class="btn btn-white" id="footerWaBtn" target="_blank" rel="noopener" style="margin-top:8px;min-height:40px">💬 WhatsApp-e Message Korun</a></div></div><p style="border-top:1px solid #344054;padding-top:14px;font-size:13px">© 2026 Next Shop — সব প্রোডাক্ট শুধুমাত্র ব্যক্তিগত ব্যবহারের জন্য।</p></div></footer>
 
 <!-- CART DRAWER -->
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
@@ -284,15 +300,11 @@ footer a{text-decoration:underline}
       <label><input type="radio" name="delivery" value="Email" onchange="toggleDelivery()"><span><b>Email-এ নিবো</b><br><span style="color:var(--muted);font-size:13px">অ্যাকাউন্ট ডিটেইলস ইমেইলে পাঠানো হবে</span></span></label>
     </div>
 
-    <h3 style="margin-top:20px">💳 পেমেন্ট মেথড সিলেক্ট করুন</h3>
-    <div class="pay-tabs">
-      <button class="pay-tab active" data-pay="bKash" onclick="setPay('bKash',this)">bKash</button>
-      <button class="pay-tab" data-pay="Nagad" onclick="setPay('Nagad',this)">Nagad</button>
-      <button class="pay-tab" data-pay="Rocket" onclick="setPay('Rocket',this)">Rocket</button>
-    </div>
+    <h3 style="margin-top:20px">💳 Bangla QR-এ পেমেন্ট করুন</h3>
+    <p style="color:var(--muted);margin:6px 0 0">একটাই Bangla QR — bKash / Nagad / Rocket / Upay, সবগুলোতে চলবে। পেমেন্টের কোনো নম্বর দেওয়া হয় না।</p>
     <div class="qr-box">
-      <div><img id="qrImage" alt="Bangla QR code" style="display:none;width:150px;height:150px;object-fit:contain;background:#fff;border-radius:12px;padding:6px"><div class="qr" id="qrGrid" aria-label="Bangla QR code placeholder"></div></div>
-      <div style="text-align:left"><b id="payTitle">bKash-এ Payment করুন</b><p style="margin:6px 0;color:var(--muted)" id="payNumber">SCAN QR<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।</p><b>পাঠাতে হবে: <span id="payAmount">৳0</span></b><p style="font-size:13px;color:var(--muted);margin:6px 0 0">পেমেন্ট শেষে নিচে Transaction ID দিন।</p></div>
+      <div><img id="qrImage" class="qr-img" alt="Bangla QR code" style="display:none"><div class="qr" id="qrGrid" aria-label="Bangla QR code placeholder"></div></div>
+      <div style="width:100%"><b id="payTitle">Bangla QR স্ক্যান করে পেমেন্ট করুন</b><p style="margin:6px 0;color:var(--muted)">bKash / Nagad / Rocket / Upay — একটাই QR, সব মেথডে চলবে।</p><div class="summary" style="margin:10px 0;text-align:left"><div><span>প্রোডাক্টের দাম</span><b id="paySubtotal">৳0</b></div><div><span>ফি</span><b>৳2</b></div><div style="font-size:18px"><span>পাঠাতে হবে</span><b id="payAmount">৳0</b></div></div><p style="font-size:13px;color:var(--muted);margin:6px 0 0">পেমেন্ট শেষে নিচে Transaction ID দিন।</p></div>
     </div>
 
     <h3>📝 আপনার তথ্য</h3>
@@ -310,6 +322,13 @@ footer a{text-decoration:underline}
   </div>
   <div id="successBody" style="display:none"></div>
 </div></div>
+
+<button class="wa-float" id="waFloatBtn" onclick="toggleWaPopup()" aria-label="WhatsApp Support"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.2-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.6 1.1 2.8c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg></button>
+<div class="wa-popup" id="waPopup" role="dialog" aria-label="WhatsApp Support">
+  <div class="wa-popup-head"><img id="waPopupLogo" alt="" style="display:none"><div><b id="waPopupName">Nexo Shop</b><div style="font-size:13px;color:var(--muted)">WhatsApp Support • সকাল ৯টা — রাত ১২টা</div></div><button class="icon-btn" style="margin-left:auto;width:36px;height:36px;font-size:14px" onclick="toggleWaPopup(true)">✕</button></div>
+  <p style="color:var(--muted);font-size:14px;margin:10px 0">Order, payment ba delivery niye help lagle WhatsApp-e message din. Order ID thakle sathe pathaben.</p>
+  <a class="btn btn-brand btn-block" id="waPopupBtn" target="_blank" rel="noopener">💬 WhatsApp-e Message Korun</a>
+</div>
 
 <div class="toast" id="toast">কার্টে যোগ হয়েছে ✓</div>
 
@@ -329,6 +348,7 @@ var CONFIG = {
   BKASH_NUMBER: "01XXXXXXXXX",
   NAGAD_NUMBER: "01XXXXXXXXX",
   ROCKET_NUMBER: "01XXXXXXXXX",
+  WHATSAPP_NUMBER: "01947119248",
   ANNOUNCEMENTS: ["🎉সব প্রোডাক্টে 58% পর্যন্ত ছাড়!","⚡ মাত্র 5 মিনিটে ইনস্ট্যান্ট ডেলিভারি","💳 bKash / Nagad / Rocket — Bangla QR-এ পেমেন্ট","🔥 Mega Combo মাত্র ৳999 — স্টক সীমিত!"]
 };
 /* ============ CONFIG SES — Niche code-e hat diben na ============ */
@@ -343,9 +363,14 @@ var PRODUCTS=[
  {id:8,name:"Mega Combo Pack — 4 in 1",brand:"COMBO",sub:"Netflix + CapCut + VPN + Canva",price:999,old:1546,stock:14,rating:5.0,reviews:523,sold:2740,cat:"Combo",color:"#7C2D12",desc:"সবচেয়ে সাশ্রয়ী কম্বো — Netflix 4K (1M) + CapCut Pro (1M) + Premium VPN (1Y) + Canva Pro (1Y)। আলাদা কিনলে ৳1,546, কম্বোতে ৳547 সাশ্রয়!"}
 ];
 var CATS=["All","Streaming","Video Editing","VPN","Design","AI Tools","Combo"];
-var cart=[], activeCat="All", query="", payMethod="bKash";
+var cart=[], activeCat="All", query="";
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function payNumber(){return payMethod==="bKash"?CONFIG.BKASH_NUMBER:payMethod==="Nagad"?CONFIG.NAGAD_NUMBER:CONFIG.ROCKET_NUMBER}
+function payableTotal(){return cartTotal()+2}
+function waNumberDigits(){var n=String(CONFIG.WHATSAPP_NUMBER||"").replace(/\D/g,"");if(n.charAt(0)==="0")n="880"+n.slice(1);return n}
+function waLink(msg){return "https://wa.me/"+waNumberDigits()+"?text="+encodeURIComponent(msg||"Assalamu Alaikum, NEXO SHOP-e help lagbe.")}
+function toggleWaPopup(closeOnly){var p=document.getElementById('waPopup');if(!p)return;if(closeOnly){p.classList.remove('open');return}p.classList.toggle('open')}
+document.addEventListener('click',function(e){var p=document.getElementById('waPopup');var b=document.getElementById('waFloatBtn');if(p&&p.classList.contains('open')&&!p.contains(e.target)&&b&&!b.contains(e.target))p.classList.remove('open')});
+function copyOrderId(){var el=document.getElementById('lastOrderId');var id=el?el.textContent:"";function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}function done(){toast('Order ID copy hoyeche ✓ — jotno kore rakhun')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(id).then(done).catch(function(){fallbackCopy(id);done()})}else{fallbackCopy(id);done()}}
 function applyShopIdentity(){
   document.title=CONFIG.SHOP_NAME+" — প্রিমিয়াম ডিজিটাল শপ";
   var logo=document.getElementById('shopLogo');
@@ -353,9 +378,14 @@ function applyShopIdentity(){
   else{var parts=CONFIG.SHOP_NAME.split(" ");var first=parts.shift()||CONFIG.SHOP_NAME;logo.innerHTML='<div class="logo-mark">'+esc(first.charAt(0))+'</div> '+esc(first)+(parts.length?'<span>'+esc(parts.join(" "))+'</span>':'');}
   var f=document.getElementById('footerShopName');if(f)f.textContent=CONFIG.SHOP_NAME;
   var copy=document.querySelector('footer p:last-child');if(copy)copy.textContent="© 2026 "+CONFIG.SHOP_NAME+" — সব প্রোডাক্ট শুধুমাত্র ব্যক্তিগত ব্যবহারের জন্য।";
+  var wl=document.getElementById('waPopupLogo');if(wl&&CONFIG.LOGO_URL){wl.src=CONFIG.LOGO_URL;wl.style.display='block';}
+  var wn=document.getElementById('waPopupName');if(wn)wn.textContent=CONFIG.SHOP_NAME;
+  var wb=document.getElementById('waPopupBtn');if(wb)wb.href=waLink();
+  var fb=document.getElementById('footerWaBtn');if(fb)fb.href=waLink();
 }
 function applyPaymentInfo(){
-  var el=document.getElementById('payNumber');if(el)el.innerHTML="নম্বর: "+esc(payNumber())+" (Personal)<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।";
+  var st=document.getElementById('paySubtotal');if(st)st.textContent=fmt(cartTotal());
+  var am=document.getElementById('payAmount');if(am)am.textContent=fmt(payableTotal());
 }
 function sheetCsvUrl(url){
   if(!url)return "";
@@ -474,8 +504,8 @@ function openCheckout(){
  if(!cart.length){toast('আগে কার্টে প্রোডাক্ট যোগ করুন');return}
  closeAll();
  document.getElementById('checkoutBody').style.display='block';document.getElementById('successBody').style.display='none';
- document.getElementById('checkoutSummary').innerHTML=cart.map(function(it){var p=PRODUCTS.find(function(x){return x.id===it.id});return '<div><span>'+p.name+' × '+it.qty+'</span><b>'+fmt(p.price*it.qty)+'</b></div>'}).join('')+'<div style="font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>সর্বমোট পেমেন্ট</span><b>'+fmt(cartTotal())+'</b></div>';
- document.getElementById('payAmount').textContent=fmt(cartTotal());
+ document.getElementById('checkoutSummary').innerHTML=cart.map(function(it){var p=PRODUCTS.find(function(x){return x.id===it.id});return '<div><span>'+p.name+' × '+it.qty+'</span><b>'+fmt(p.price*it.qty)+'</b></div>'}).join('')+'<div><span>ফি</span><b>৳2</b></div><div style="font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span>সর্বমোট পেমেন্ট</span><b>'+fmt(payableTotal())+'</b></div>';
+ applyPaymentInfo();
  document.getElementById('checkoutModal').classList.add('open');document.getElementById('overlay').classList.add('open');
  buildQR();
 }
@@ -484,14 +514,13 @@ function toggleDelivery(){
  document.getElementById('deliveryWaField').style.display=v==='WhatsApp'?'block':'none';
  document.getElementById('deliveryEmailField').style.display=v==='Email'?'block':'none';
 }
-function setPay(m,el){payMethod=m;document.querySelectorAll('.pay-tab').forEach(function(b){b.classList.remove('active')});el.classList.add('active');document.getElementById('payTitle').textContent=m+'-এ Send Money করুন';buildQR()}
 function buildQR(){
  applyPaymentInfo();
  var img=document.getElementById('qrImage'),grid=document.getElementById('qrGrid');
  if(CONFIG.QR_IMAGE_URL){img.src=CONFIG.QR_IMAGE_URL;img.style.display='block';grid.style.display='none';return}
  img.style.display='none';grid.style.display='grid';
  // Decorative Bangla-QR style pattern (placeholder — CONFIG.QR_IMAGE_URL bosale asol QR dekhabe)
- var seed=payMethod.length*7+cartTotal();var html='';
+ var seed=7+payableTotal();var html='';
  for(var i=0;i<144;i++){var on=((i*seed+i*i)%5<2)||i<15||(i%12<3&&i<36);html+='<i class="'+(on?'':'off')+'"></i>'}
  grid.innerHTML=html;
 }
@@ -524,16 +553,21 @@ function placeOrder(){
  var orderId='NS-'+Date.now().toString().slice(-6);
  var items=cart.map(function(it){var p=PRODUCTS.find(function(x){return x.id===it.id});return p.name+' × '+it.qty+' — '+fmt(p.price*it.qty)}).join('\n');
  var payload={content:"🛒@here **New Order — "+CONFIG.SHOP_NAME+"**",embeds:[{title:"Order "+orderId,color:3066993,fields:[
-   {name:"প্রোডাক্ট",value:items},{name:"মোট আইটেম",value:String(cartCountTotal()),inline:true},{name:"সর্বমোট",value:fmt(cartTotal()),inline:true},
-   {name:"পেমেন্ট",value:payMethod+" • Trx: "+trx.toUpperCase(),inline:true},{name:"কাস্টমার",value:name+" • "+phone},
+   {name:"প্রোডাক্ট",value:items},{name:"মোট আইটেম",value:String(cartCountTotal()),inline:true},{name:"ফি",value:"৳2",inline:true},{name:"সর্বমোট",value:fmt(payableTotal()),inline:true},
+   {name:"পেমেন্ট",value:"Bangla QR (bKash / Nagad / Rocket / Upay) • Trx: "+trx.toUpperCase(),inline:true},{name:"কাস্টমার",value:name+" • "+phone},
    {name:"ডেলিভারি",value:delivery+": "+(delivery==='WhatsApp'?wa:email)}]}]};
  // Webhook link shudhu CONFIG-e thake, website-e dekhai na. Order ele Discord-e pathanor chesta kore.
  sendDiscord(payload);
  document.getElementById('checkoutBody').style.display='none';
  var sb=document.getElementById('successBody');sb.style.display='block';
- sb.innerHTML='<div class="success"><div class="success-icon">✓</div><h2 style="margin:0">অর্ডার সফল হয়েছে!</h2><p style="color:var(--muted)">অর্ডার নম্বর: <b style="color:var(--ink)">'+orderId+'</b><br>পেমেন্ট ভেরিফাই করে <b>'+delivery+'</b>-এ ডেলিভারি পাঠানো হবে:<br><b style="color:var(--ink)">'+(delivery==='WhatsApp'?wa:email)+'</b></p>'
- +'<div class="summary" style="text-align:left"><div><span>প্রোডাক্ট</span></div><div><span style="white-space:pre-line">'+items+'</span></div><div><span>সর্বমোট</span><b>'+fmt(cartTotal())+'</b></div><div><span>পেমেন্ট</span><b>'+payMethod+' • '+trx.toUpperCase()+'</b></div></div>'
+ sb.innerHTML='<div class="success"><div class="success-icon">✓</div><h2 style="margin:0">অর্ডার সফল হয়েছে!</h2><p style="color:var(--muted);margin-bottom:0">অর্ডার নম্বর:</p>'
+ +'<div class="order-id-box"><b id="lastOrderId">'+orderId+'</b><button class="btn btn-outline" style="min-height:40px;padding:0 14px" onclick="copyOrderId()">📋 কপি করুন</button></div>'
+ +'<p style="color:var(--red);font-weight:700">⚠️ Order ID-ta copy kore rakhun — help / support-er jonno obosshoi lagbe.</p>'
+ +'<p style="color:var(--muted)">পেমেন্ট ভেরিফাই করে <b>'+delivery+'</b>-এ ডেলিভারি পাঠানো হবে:<br><b style="color:var(--ink)">'+(delivery==='WhatsApp'?wa:email)+'</b></p>'
+ +'<div class="summary" style="text-align:left"><div><span>প্রোডাক্ট</span></div><div><span style="white-space:pre-line">'+items+'</span></div><div><span>ফি</span><b>৳2</b></div><div><span>সর্বমোট</span><b>'+fmt(payableTotal())+'</b></div><div><span>পেমেন্ট</span><b>Bangla QR • '+trx.toUpperCase()+'</b></div></div>'
+ +'<a class="btn btn-brand btn-block" id="waHelpBtn" target="_blank" rel="noopener" style="margin-bottom:8px">💬 WhatsApp-e Help Nin</a>'
  +'<button class="btn btn-brand btn-block" onclick="closeAll();cart=[];updateCart()">আরও কেনাকাটা করুন</button></div>';
+ var wh=document.getElementById('waHelpBtn');if(wh)wh.href=waLink("Assalamu Alaikum, amar order ID "+orderId+" — help lagbe.");
 }
 function downloadTemplate(){
  var csv='id,name,image_url,price,old_price,stock,rating,reviews,sold,category,description\n'+PRODUCTS.map(function(p){return [p.id,'"'+p.name+'"','"'+(p.image_url||'')+'"',p.price,p.old,p.stock,p.rating,p.reviews,p.sold,p.cat,'"'+p.desc+'"'].join(',')}).join('\n');
