@@ -292,7 +292,7 @@ footer a{text-decoration:underline}
     </div>
     <div class="qr-box">
       <div><img id="qrImage" alt="Bangla QR code" style="display:none;width:150px;height:150px;object-fit:contain;background:#fff;border-radius:12px;padding:6px"><div class="qr" id="qrGrid" aria-label="Bangla QR code placeholder"></div></div>
-      <div style="text-align:left"><b id="payTitle">bKash-এ Send Money করুন</b><p style="margin:6px 0;color:var(--muted)" id="payNumber">নম্বর: 01XXXXXXXXX<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।</p><b>পাঠাতে হবে: <span id="payAmount">৳0</span></b><p style="font-size:13px;color:var(--muted);margin:6px 0 0">পেমেন্ট শেষে নিচে Transaction ID দিন।</p></div>
+      <div style="text-align:left"><b id="payTitle">bKash-এ Payment করুন</b><p style="margin:6px 0;color:var(--muted)" id="payNumber">SCAN QR<br>অথবা পাশের Bangla QR স্ক্যান করুন — সব মেথডে চলবে।</p><b>পাঠাতে হবে: <span id="payAmount">৳0</span></b><p style="font-size:13px;color:var(--muted);margin:6px 0 0">পেমেন্ট শেষে নিচে Transaction ID দিন।</p></div>
     </div>
 
     <h3>📝 আপনার তথ্য</h3>
@@ -523,7 +523,7 @@ function placeOrder(){
  err.style.display='none';
  var orderId='NS-'+Date.now().toString().slice(-6);
  var items=cart.map(function(it){var p=PRODUCTS.find(function(x){return x.id===it.id});return p.name+' × '+it.qty+' — '+fmt(p.price*it.qty)}).join('\n');
- var payload={content:"🛒 **New Order — "+CONFIG.SHOP_NAME+"**",embeds:[{title:"Order "+orderId,color:3066993,fields:[
+ var payload={content:"🛒@here **New Order — "+CONFIG.SHOP_NAME+"**",embeds:[{title:"Order "+orderId,color:3066993,fields:[
    {name:"প্রোডাক্ট",value:items},{name:"মোট আইটেম",value:String(cartCountTotal()),inline:true},{name:"সর্বমোট",value:fmt(cartTotal()),inline:true},
    {name:"পেমেন্ট",value:payMethod+" • Trx: "+trx.toUpperCase(),inline:true},{name:"কাস্টমার",value:name+" • "+phone},
    {name:"ডেলিভারি",value:delivery+": "+(delivery==='WhatsApp'?wa:email)}]}]};
